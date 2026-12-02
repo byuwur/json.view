@@ -33,6 +33,32 @@ test("JSON library", { timeout: 30000 }, async (t) => {
   });
 
   // ===== RENDERING BEHAVIOR =====
+  await t.test("compact credits and visible controls share a row when they fit", async () => {
+    const layout = await page.evaluate(async () => {
+      const host = document.body.appendChild(document.createElement("div"));
+      host.style.width = "40rem";
+      const viewer = byJSONviewer(host, { code: "ERR_BAD_REQUEST" }, { controlsSize: "small", themeToggle: false });
+      await viewer.ready;
+      const bounds = (selector) => host.querySelector(selector).getBoundingClientRect();
+      // Keep the 359px example when the installed font fits, including the copy feedback.
+      const spare = bounds(".byVIEWfontSizes").left - bounds(".byVIEWinfo").right;
+      const gap = parseFloat(getComputedStyle(host.querySelector(".byVIEWtoolbar")).columnGap);
+      const fitWidth = Math.ceil(host.getBoundingClientRect().width - spare + gap);
+      host.style.width = Math.max(359, fitWidth) + "px";
+      const credits = bounds(".byVIEWinfo");
+      const buttons = [bounds(".byVIEWfontSizes"), bounds(".byVIEWcopy")];
+      const sameRow = buttons.every((button) => button.top < credits.bottom && button.bottom > credits.top);
+      const gutter = buttons[0].left - credits.right;
+      host.style.width = "250px";
+      const rowGap = bounds(".byVIEWcontrols").top - bounds(".byVIEWinfo").bottom;
+      host.remove();
+      return { sameRow, gutter, rowGap };
+    });
+    assert.equal(layout.sameRow, true);
+    assert.ok(layout.gutter >= 6);
+    assert.ok(layout.rowGap >= 4);
+  });
+
   await t.test("big-number adapters preserve ordinary records carrying the same marker", async () => {
     await page.evaluate(() => {
       byJSONviewer(
