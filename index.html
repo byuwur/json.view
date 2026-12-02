@@ -593,66 +593,66 @@ await view.ready;
 import { defineElement } from "@byuwur/json.view/element";
 import "@byuwur/json.view/style.css";
 
-defineElement();
-const element = document.createElement("by-json-view");
+const JSONview = defineElement();
+const element = new JSONview();
 element.value = { name: "Example" };
 document.body.append(element);</textarea
             >
             <textarea id="example-react" data-language="jsx">
 import React from "react";
-import JSONView from "@byuwur/json.view/react";
+import JSONview from "@byuwur/json.view/react";
 import "@byuwur/json.view/style.css";
 
 export default function App() {
   const value = { name: "Example" };
-  return <JSONView value={value} />;
+  return <JSONview value={value} />;
 }</textarea
             >
             <textarea id="example-preact" data-language="jsx">
 import React from "react";
-import JSONView from "@byuwur/json.view/react";
+import JSONview from "@byuwur/json.view/react";
 import "@byuwur/json.view/style.css";
 
 export function App() {
   const value = { name: "Example" };
-  return <JSONView value={value} />;
+  return <JSONview value={value} />;
 }
 
 export default App;</textarea
             >
             <textarea id="example-vue" data-language="html">
 &lt;script setup>
-import JSONView from "@byuwur/json.view/vue";
+import JSONview from "@byuwur/json.view/vue";
 import "@byuwur/json.view/style.css";
 
 const value = { name: "Example" };
 &lt;/script>
 
 <template>
-  <JSONView :value="value" />
+  <JSONview :value="value" />
 </template></textarea
             >
             <textarea id="example-svelte" data-language="html">
 &lt;script>
-  import JSONView from "@byuwur/json.view/svelte";
+  import JSONview from "@byuwur/json.view/svelte";
   import "@byuwur/json.view/style.css";
 
   const value = { name: "Example" };
 &lt;/script>
 
-<JSONView {value} /></textarea
+<JSONview {value} /></textarea
             >
             <textarea id="example-angular" data-language="typescript">
 import { Component } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import JSONView from "@byuwur/json.view/angular";
+import JSONview from "@byuwur/json.view/angular";
 import "@byuwur/json.view/style.css";
 
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [JSONView],
-  template: '<by-json-view [value]="value" />'
+  imports: [JSONview],
+  template: '<JSONview [value]="value" />'
 })
 class App {
   value = { name: "Example" };
@@ -661,37 +661,36 @@ class App {
 bootstrapApplication(App).catch(console.error);</textarea
             >
             <textarea id="example-solid" data-language="jsx">
-import JSONView from "@byuwur/json.view/solid";
+import JSONview from "@byuwur/json.view/solid";
 import "@byuwur/json.view/style.css";
 
 export default function App() {
   const value = { name: "Example" };
-  return <JSONView value={value} />;
+  return <JSONview value={value} />;
 }</textarea
             >
             <textarea id="example-next" data-language="jsx">
 "use client";
 
 import React from "react";
-import JSONView from "@byuwur/json.view/react";
+import JSONview from "@byuwur/json.view/react";
 import "@byuwur/json.view/style.css";
 
 export default function App() {
   const value = { name: "Example" };
-  return <JSONView value={value} />;
+  return <JSONview value={value} />;
 }</textarea
             >
             <textarea id="example-astro" data-language="html">
 ---
+import { JSONview } from "@byuwur/json.view/element";
 import "@byuwur/json.view/style.css";
 ---
 
-<by-json-view></by-json-view>
+<JSONview value={JSON.stringify({ name: "Example" })} />
 &lt;script>
   import { defineElement } from "@byuwur/json.view/element";
   defineElement();
-  const element = document.querySelector("by-json-view");
-  if (element) element.value = { name: "Example" };
 &lt;/script></textarea
             >
           </template>

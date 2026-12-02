@@ -75,12 +75,12 @@ await view.ready;
 
 ```jsx
 import React from "react";
-import JSONView from "@byuwur/json.view/react";
+import JSONview from "@byuwur/json.view/react";
 import "@byuwur/json.view/style.css";
 
 export default function App() {
   const value = { name: "Example" };
-  return <JSONView value={value} />;
+  return <JSONview value={value} />;
 }
 ```
 
@@ -94,14 +94,14 @@ export default function App() {
 ```typescript
 import { Component } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import JSONView from "@byuwur/json.view/angular";
+import JSONview from "@byuwur/json.view/angular";
 import "@byuwur/json.view/style.css";
 
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [JSONView],
-  template: '<by-json-view [value]="value" />'
+  imports: [JSONview],
+  template: '<JSONview [value]="value" />'
 })
 class App {
   value = { name: "Example" };
@@ -119,14 +119,14 @@ bootstrapApplication(App).catch(console.error);
 
 ```vue
 <script setup>
-import JSONView from "@byuwur/json.view/vue";
+import JSONview from "@byuwur/json.view/vue";
 import "@byuwur/json.view/style.css";
 
 const value = { name: "Example" };
 </script>
 
 <template>
-  <JSONView :value="value" />
+  <JSONview :value="value" />
 </template>
 ```
 
@@ -139,13 +139,13 @@ const value = { name: "Example" };
 
 ```svelte
 <script>
-  import JSONView from "@byuwur/json.view/svelte";
+  import JSONview from "@byuwur/json.view/svelte";
   import "@byuwur/json.view/style.css";
 
   const value = { name: "Example" };
 </script>
 
-<JSONView {value} />
+<JSONview {value} />
 ```
 
 </details>
@@ -156,12 +156,12 @@ const value = { name: "Example" };
 `src/App.jsx`
 
 ```jsx
-import JSONView from "@byuwur/json.view/solid";
+import JSONview from "@byuwur/json.view/solid";
 import "@byuwur/json.view/style.css";
 
 export default function App() {
   const value = { name: "Example" };
-  return <JSONView value={value} />;
+  return <JSONview value={value} />;
 }
 ```
 
@@ -176,12 +176,12 @@ Use a Preact project with `@preact/preset-vite`, which aliases React to `preact/
 
 ```jsx
 import React from "react";
-import JSONView from "@byuwur/json.view/react";
+import JSONview from "@byuwur/json.view/react";
 import "@byuwur/json.view/style.css";
 
 export function App() {
   const value = { name: "Example" };
-  return <JSONView value={value} />;
+  return <JSONview value={value} />;
 }
 
 export default App;
@@ -198,12 +198,12 @@ export default App;
 "use client";
 
 import React from "react";
-import JSONView from "@byuwur/json.view/react";
+import JSONview from "@byuwur/json.view/react";
 import "@byuwur/json.view/style.css";
 
 export default function App() {
   const value = { name: "Example" };
-  return <JSONView value={value} />;
+  return <JSONview value={value} />;
 }
 ```
 
@@ -216,14 +216,14 @@ export default function App() {
 
 ```vue
 <script setup>
-import JSONView from "@byuwur/json.view/vue";
+import JSONview from "@byuwur/json.view/vue";
 import "@byuwur/json.view/style.css";
 
 const value = { name: "Example" };
 </script>
 
 <template>
-  <JSONView :value="value" />
+  <JSONview :value="value" />
 </template>
 ```
 
@@ -236,13 +236,13 @@ const value = { name: "Example" };
 
 ```svelte
 <script>
-  import JSONView from "@byuwur/json.view/svelte";
+  import JSONview from "@byuwur/json.view/svelte";
   import "@byuwur/json.view/style.css";
 
   const value = { name: "Example" };
 </script>
 
-<JSONView {value} />
+<JSONview {value} />
 ```
 
 </details>
@@ -254,15 +254,14 @@ const value = { name: "Example" };
 
 ```astro
 ---
+import { JSONview } from "@byuwur/json.view/element";
 import "@byuwur/json.view/style.css";
 ---
 
-<by-json-view></by-json-view>
+<JSONview value={JSON.stringify({ name: "Example" })} />
 <script>
   import { defineElement } from "@byuwur/json.view/element";
   defineElement();
-  const element = document.querySelector("by-json-view");
-  if (element) element.value = { name: "Example" };
 </script>
 ```
 
@@ -271,14 +270,16 @@ import "@byuwur/json.view/style.css";
 <details>
 <summary><img src="https://cdn.jsdelivr.net/gh/webcomponents/webcomponents-icons@9e5e637a1951c1e27dd06ca7076fb28ced4e8f77/logo/logo_48x48.png" width="18" alt="" /> Web Components</summary>
 
+The native HTML tag is `<by-json-view>`. `defineElement()` registers it and returns its constructor.
+
 `src/main.js`
 
 ```javascript
 import { defineElement } from "@byuwur/json.view/element";
 import "@byuwur/json.view/style.css";
 
-defineElement();
-const element = document.createElement("by-json-view");
+const JSONview = defineElement();
+const element = new JSONview();
 element.value = { name: "Example" };
 document.body.append(element);
 ```
