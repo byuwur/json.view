@@ -1,5 +1,5 @@
-import { bindView } from "./binding.mjs";
 import type { Binding, Instance, Options, Value } from "./binding.mjs";
+import { bindView } from "./binding.mjs";
 
 type ViewEvents = HTMLElementEventMap & {
   "ready": CustomEvent<Instance>;

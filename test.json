@@ -73,43 +73,17 @@
   "emptyStructures": {
     "emptyObject": {},
     "emptyArray": [],
-    "arrayWithEmptyObjects": [
-      {},
-      {},
-      {}
-    ],
-    "arrayWithEmptyArrays": [
-      [],
-      [],
-      []
-    ],
+    "arrayWithEmptyObjects": [{}, {}, {}],
+    "arrayWithEmptyArrays": [[], [], []],
     "objectWithEmptyString": {
       "value": ""
     }
   },
   "arrays": {
-    "numbers": [
-      1,
-      2,
-      3,
-      4,
-      5
-    ],
-    "strings": [
-      "one",
-      "two",
-      "three"
-    ],
-    "booleans": [
-      true,
-      false,
-      true
-    ],
-    "nulls": [
-      null,
-      null,
-      null
-    ],
+    "numbers": [1, 2, 3, 4, 5],
+    "strings": ["one", "two", "three"],
+    "booleans": [true, false, true],
+    "nulls": [null, null, null],
     "mixed": [
       null,
       true,
@@ -119,11 +93,7 @@
       "hello",
       [],
       {},
-      [
-        1,
-        2,
-        3
-      ],
+      [1, 2, 3],
       {
         "nested": true
       }
@@ -182,24 +152,15 @@
       "first": 1,
       "second": 2
     },
-    "singleItemArray": [
-      1
-    ],
-    "twoItemArray": [
-      1,
-      2
-    ],
+    "singleItemArray": [1],
+    "twoItemArray": [1, 2],
     "nestedFinalElements": [
       {
         "a": 1,
         "b": 2
       },
       {
-        "c": [
-          1,
-          2,
-          3
-        ]
+        "c": [1, 2, 3]
       }
     ]
   },

@@ -1,8 +1,11 @@
 if (typeof window !== "undefined") await import("../json.js");
 
-export const byJSONviewer = typeof window !== "undefined" ? window.byJSONviewer : () => {
-  throw new Error("json.view requires a browser to render.");
-};
+export const byJSONviewer =
+  typeof window !== "undefined"
+    ? window.byJSONviewer
+    : () => {
+        throw new Error("json.view requires a browser to render.");
+      };
 export default byJSONviewer;
 
 const owners = new WeakMap();
@@ -30,14 +33,18 @@ export function createInstance(host, value, options = {}) {
     host.replaceChildren(next);
     target = next;
     api = controller;
-    ready = api.ready.then(done => done && next.parentNode === host);
+    ready = api.ready.then((done) => done && next.parentNode === host);
     owners.set(host, instance);
     observer.observe(host, { childList: true });
   }
 
   const instance = {
-    get api() { return api; },
-    get ready() { return ready; },
+    get api() {
+      return api;
+    },
+    get ready() {
+      return ready;
+    },
     update(input, options = {}) {
       if (target?.parentNode !== host) return Promise.resolve(false);
       const next = { ...options };
@@ -45,7 +52,7 @@ export function createInstance(host, value, options = {}) {
       for (const key of new Set([...Object.keys(previous), ...Object.keys(next)])) {
         if (!Object.is(previous[key], next[key])) changes[key] = next[key];
       }
-      if (!Object.is(value, input) || "sourceType" in changes || Object.keys(changes).some(key => next[key] === undefined)) {
+      if (!Object.is(value, input) || "sourceType" in changes || Object.keys(changes).some((key) => next[key] === undefined)) {
         mount(input, next);
       } else if (Object.keys(changes).length) {
         ready = api.setOptions(changes) ?? api.ready;
