@@ -107,6 +107,7 @@
     if (typeof value.toString !== "function" || value.toString === Object.prototype.toString) return false;
     try {
       const text = value.toString();
+      // Big-number wrappers can print decimals, exponents, Infinity or NaN. Require the whole string to match before displaying it as a number.
       return typeof text === "string" && /^[+-]?(?:(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|Infinity|NaN)$/i.test(text);
     } catch {
       return false;
