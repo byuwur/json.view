@@ -11,7 +11,7 @@
   if (global.byJSONviewer?.initialized) return;
 
   // ===== METADATA =====
-  byJSONviewer.VERSION = "4.6"; // 2026-12-01
+  byJSONviewer.VERSION = "4.7"; // 2026-12-07
   // Mirrored helpers are checked by code.view/.github/scripts/check-family.mjs.
   const componentName = "JSON.view";
   const themeFile = "json";
