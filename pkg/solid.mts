@@ -18,11 +18,25 @@ export default function JSONview(props: Props): JSX.Element {
   let host!: HTMLDivElement;
   onMount(() => {
     const binding = bindView(host, {
-      get onReady() { return local.onReady; },
-      get onError() { return local.onError; }
+      get onReady() {
+        return local.onReady;
+      },
+      get onError() {
+        return local.onError;
+      }
     });
-    createEffect(() => { void binding.update(local.value, local.options); });
+    createEffect(() => {
+      void binding.update(local.value, local.options);
+    });
     onCleanup(() => binding.destroy());
   });
-  return createComponent(Dynamic, mergeProps(attributes, { component: "div" as const, ref: (element: HTMLDivElement) => { host = element; } }));
+  return createComponent(
+    Dynamic,
+    mergeProps(attributes, {
+      component: "div" as const,
+      ref: (element: HTMLDivElement) => {
+        host = element;
+      }
+    })
+  );
 }
