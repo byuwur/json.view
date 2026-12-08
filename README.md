@@ -1,5 +1,12 @@
 # JSON.view
 
+<!--
+  File: README.md
+  Desc: Introduces JSON.view and documents its usage and setup.
+  Deps: None.
+  Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+-->
+
 Turn JavaScript values into a collapsible tree.
 
 ![JSON.view preview](prev.jpg)
