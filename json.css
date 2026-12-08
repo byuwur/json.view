@@ -7,7 +7,7 @@
 
 /* byuwur was here */
 
-/* Monokai is the default. Classes select mode; named data-theme values select a palette.
+/* GitHub is the default. Classes select mode; named data-theme values select a palette.
    data-theme="light" / "dark" remain mode aliases and override mode classes. */
 
 /* ===== VIEWER ===== */
@@ -514,38 +514,6 @@
 .byJSONdocument[data-theme="light"] {
   color-scheme: light;
   --by-view-toggle-position: -100%;
-  --by-view-muted: #887;
-  --by-view-bg: #ffe;
-  --by-json-text: #222;
-  --by-json-border: #ddc;
-  --by-json-string: #670;
-  --by-json-literal: #74b;
-  --by-json-nest-border: 0.0625rem dotted #ddc;
-  --by-json-toggle: #665;
-  --by-json-toggle-hover: #222;
-  --by-json-placeholder: #887;
-}
-
-/* ===== DARK ===== */
-.byJSONdocument.dark:not([data-theme="light"]),
-.byJSONdocument[data-theme="dark"] {
-  color-scheme: dark;
-  --by-view-toggle-position: 0%;
-  --by-view-muted: #776;
-  --by-view-bg: #222;
-  --by-json-text: #ffe;
-  --by-json-border: #444;
-  --by-json-string: #ed7;
-  --by-json-literal: #a8f;
-  --by-json-nest-border: 0.0625rem dotted #444;
-  --by-json-toggle: #aa8;
-  --by-json-toggle-hover: #ffe;
-  --by-json-placeholder: #776;
-}
-
-/* ===== GITHUB ===== */
-/* Light */
-.byJSONdocument[data-theme="github"]:not(.dark) {
   --by-view-muted: #566;
   --by-view-bg: #fff;
   --by-json-text: #222;
@@ -557,8 +525,12 @@
   --by-json-toggle-hover: #222;
   --by-json-placeholder: #566;
 }
-/* Dark */
-.byJSONdocument.dark[data-theme="github"] {
+
+/* ===== DARK ===== */
+.byJSONdocument.dark:not([data-theme="light"]),
+.byJSONdocument[data-theme="dark"] {
+  color-scheme: dark;
+  --by-view-toggle-position: 0%;
   --by-view-muted: #999;
   --by-view-bg: #111;
   --by-json-text: #eef;
@@ -569,6 +541,34 @@
   --by-json-toggle: #999;
   --by-json-toggle-hover: #eef;
   --by-json-placeholder: #999;
+}
+
+/* ===== MONOKAI ===== */
+/* Light */
+.byJSONdocument[data-theme="monokai"]:not(.dark) {
+  --by-view-muted: #887;
+  --by-view-bg: #ffe;
+  --by-json-text: #222;
+  --by-json-border: #ddc;
+  --by-json-string: #670;
+  --by-json-literal: #74b;
+  --by-json-nest-border: 0.0625rem dotted #ddc;
+  --by-json-toggle: #665;
+  --by-json-toggle-hover: #222;
+  --by-json-placeholder: #887;
+}
+/* Dark */
+.byJSONdocument.dark[data-theme="monokai"] {
+  --by-view-muted: #776;
+  --by-view-bg: #222;
+  --by-json-text: #ffe;
+  --by-json-border: #444;
+  --by-json-string: #ed7;
+  --by-json-literal: #a8f;
+  --by-json-nest-border: 0.0625rem dotted #444;
+  --by-json-toggle: #aa8;
+  --by-json-toggle-hover: #ffe;
+  --by-json-placeholder: #776;
 }
 
 /* ===== SOLARIZED ===== */
