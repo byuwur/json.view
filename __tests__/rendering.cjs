@@ -158,7 +158,11 @@ test("JSON library", { timeout: 30000 }, async (t) => {
     );
     const displayed = await page.evaluate(async (url) => {
       const viewer = byJSONviewer(root, url);
-      return (await viewer.ready) && root.textContent;
+      const copy = root.querySelector(".byVIEWcopy");
+      if (!copy.disabled) throw new Error("Copy enabled before loading");
+      const ready = await viewer.ready;
+      if (copy.disabled) throw new Error("Copy disabled after loading");
+      return ready && root.textContent;
     }, url);
     assert.match(displayed, /fromFile/);
     assert.match(displayed, /42/);
@@ -175,6 +179,19 @@ test("JSON library", { timeout: 30000 }, async (t) => {
     );
     assert.equal(await page.evaluate(() => byJSONviewer(root, { url: "https://files.test/broken.json" }).ready), false);
     assert.ok(await page.getByRole("alert").textContent());
+  });
+
+  await t.test("copy stays unavailable after a failed load and a toolbar rebuild", async () => {
+    const url = "https://files.test/missing";
+    await page.route(url, (route) => route.fulfill({ status: 404, headers: { "Access-Control-Allow-Origin": "*" } }));
+    const ready = await page.evaluate(async (url) => {
+      const viewer = byJSONviewer(root, url, { copyButton: false });
+      const result = await viewer.ready;
+      viewer.setOptions({ copyButton: true });
+      return result;
+    }, url);
+    assert.equal(ready, false);
+    assert.equal(await page.locator(".byVIEWcopy").isDisabled(), true);
   });
 
   assert.deepEqual(errors, [], "No uncaught browser errors");
