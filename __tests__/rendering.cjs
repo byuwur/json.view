@@ -194,5 +194,32 @@ test("JSON library", { timeout: 30000 }, async (t) => {
     assert.equal(await page.locator(".byVIEWcopy").isDisabled(), true);
   });
 
+  await t.test("copy keeps the exact remote JSON even when a number is rounded in the tree", async () => {
+    const text = '{"id":9007199254740993}\r\n';
+    const url = "https://files.test/ids.json";
+    await page.route(url, (route) => route.fulfill({ headers: { "Access-Control-Allow-Origin": "*" }, body: text }));
+    const copied = await page.evaluate(async (url) => {
+      let result;
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: {
+          writeText: (value) => {
+            result = value;
+          }
+        }
+      });
+      try {
+        const viewer = byJSONviewer(root, url);
+        await viewer.ready;
+        await viewer.setOptions({ withQuotes: true });
+        root.querySelector(".byVIEWcopy").click();
+        return result;
+      } finally {
+        delete navigator.clipboard;
+      }
+    }, url);
+    assert.equal(copied, text);
+  });
+
   assert.deepEqual(errors, [], "No uncaught browser errors");
 });

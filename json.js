@@ -610,7 +610,11 @@
     if (token.cancel) return;
     // Render primitive values
     if (json === null) return appendSPAN(element, "null");
-    if (typeof json === "number") return appendSPAN(element, Number.isFinite(json) ? json : "null");
+    if (typeof json === "number") {
+      const span = appendSPAN(element, Number.isFinite(json) ? json : "null");
+      if (!Number.isFinite(json) || (Number.isInteger(json) && !Number.isSafeInteger(json))) span.title = "This number may have lost precision during parsing.";
+      return span;
+    }
     if (typeof json === "bigint" || typeof json === "boolean") return appendSPAN(element, json);
     if (typeof json === "string") {
       // JSON.stringify handles JSON escaping; textContent handles HTML safely
@@ -756,7 +760,7 @@
 
   /**
    * Replace a target with a chunked JSON tree. Returns immediately; descendants finish on timers.
-   * The caller retains the value; Copy serializes that value rather than the displayed DOM.
+   * Copy preserves fetched JSON text and serializes values supplied directly.
    * @param {HTMLElement} element - DOM element where the JSON will be rendered.
    * @param {*} json - JSON-compatible data to render.
    * @param {Object} [options] - Configuration options.
@@ -824,6 +828,7 @@
     element.appendChild(body);
     const url = sourceURL(json, options);
     let loaded = !url;
+    let sourceText;
     let ready;
     const renderTree = () => {
       if (!token.finish) {
@@ -868,6 +873,7 @@
         .then((text) => {
           if (token.cancel) return false;
           json = JSON.parse(text);
+          sourceText = text;
           renderTree();
           loaded = true;
           updateControls.setCopyReady(true);
@@ -882,7 +888,7 @@
           return false;
         });
     } else renderTree();
-    const getText = () => JSON.stringify(json, (_, value) => (typeof value === "bigint" || isBigNumber(value, normalizedOptions) ? value.toString() : value), 2) ?? "null";
+    const getText = () => sourceText ?? JSON.stringify(json, (_, value) => (typeof value === "bigint" || isBigNumber(value, normalizedOptions) ? value.toString() : value), 2) ?? "null";
     const updateControls = mountControls(element, content, normalizedOptions, getText, byJSONviewer.VERSION, "Copy JSON");
     updateControls.setCopyReady(loaded);
     return {

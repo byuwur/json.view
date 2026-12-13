@@ -329,7 +329,7 @@ const viewer = byJSONviewer(target, "./example.json");
 await viewer.ready;
 ```
 
-The file is parsed as JSON. Relative URLs resolve against the page. Cross-origin files require CORS. A failed or superseded load resolves `ready` to `false`.
+The tree uses `JSON.parse()`, which can round large numbers. Copy preserves the original file text. Relative URLs resolve against the page. Cross-origin files require CORS. A failed or superseded load resolves `ready` to `false`. Remote files are limited to 32 MiB each.
 
 Use acyclic, JSON-shaped data. Only own enumerable object properties are shown; functions, symbols, and `undefined` display as `null`. Non-finite numbers also display as `null`. Dates, Maps, Sets, and custom class instances have no special rendering support. Keep the supplied value stable while its chunks render; the viewer does not clone it.
 
