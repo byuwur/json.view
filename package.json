@@ -1,7 +1,19 @@
 {
   "name": "@byuwur/json.view",
   "version": "4.7.0",
-  "description": "Easily integrable JSON Viewer component.",
+  "description": "Inspect nested JSON objects and arrays in a collapsible tree.",
+  "keywords": [
+    "json-viewer",
+    "json",
+    "json-tree",
+    "object-inspector",
+    "javascript",
+    "web-components",
+    "withastro",
+    "ui"
+  ],
+  "homepage": "https://json.byuwur.co/",
+  "bugs": "https://github.com/byuwur/json.view/issues",
   "license": "MIT",
   "author": "Andres Trujillo [Mateus] byUwUr",
   "repository": "git+https://github.com/byuwur/json.view.git",

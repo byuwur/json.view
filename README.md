@@ -7,7 +7,9 @@
   Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
 -->
 
-Turn JavaScript values into a collapsible tree.
+Inspect nested JSON objects and arrays in a collapsible tree.
+
+[Live playground](https://json.byuwur.co/) · [HTML quick start](#quick-start) · [npm and frameworks](#npm-and-frameworks)
 
 ![JSON.view preview](prev.jpg)
 
@@ -33,7 +35,7 @@ Turn JavaScript values into a collapsible tree.
 <pre id="byJSONrenderer" data-theme="light"></pre>
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    const data = { name: "John Dough", projects: ["JSON.view"], active: true };
+    const data = { items: [{ id: 42, active: true }], total: 1 };
     byJSONviewer(document.getElementById("byJSONrenderer"), data, { collapsed: true });
   });
 </script>
@@ -306,7 +308,7 @@ document.body.append(element);
 
 ## Try it
 
-[Playground](https://json.byuwur.co/) · [CodePen](https://codepen.io/byuwur/pen/ExBeOPR)
+[Playground](https://json.byuwur.co/)
 
 The library contains no tracking. The [privacy policy](https://byuwur.co/privacy/dotview) and [cookie policy](https://byuwur.co/cookies/dotview) apply only to the hosted landing page and playground.
 

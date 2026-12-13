@@ -12,7 +12,7 @@
     <meta name="referrer" content="origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>JSON.view | JSON, structure at a glance.</title>
-    <meta name="description" content="Explore JSON with collapsible nodes, clickable links, copy controls, and accessible themes. A free, dependency-free JavaScript JSON viewer by BONYUR." />
+    <meta name="description" content="Inspect nested JSON objects and arrays in a collapsible tree." />
     <meta name="author" content="Andrés Trujillo [Mateus] byUwUr" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#111" />
@@ -25,22 +25,22 @@
     <meta property="og:site_name" content="JSON.view" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="JSON.view | JSON, structure at a glance." />
-    <meta property="og:description" content="Explore JSON with collapsible nodes, clickable links, copy controls, and accessible themes. A free, dependency-free JavaScript JSON viewer by BONYUR." />
+    <meta property="og:description" content="Inspect nested JSON objects and arrays in a collapsible tree." />
     <!-- <meta property="og:url" content="https://byuwur.github.io/json.view/" /> -->
     <meta property="og:url" content="https://json.byuwur.co/" />
     <!-- <meta property="og:image" content="https://byuwur.github.io/json.view/prev.jpg" /> -->
     <meta property="og:image" content="https://json.byuwur.co/prev.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1920" />
-    <meta property="og:image:height" content="1080" />
-    <meta property="og:image:alt" content="JSON.view by BONYUR: JSON playground, options, source editor, and live preview." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JSON.view playground showing a JSON document and its expandable tree." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@byUwUr" />
     <meta name="twitter:title" content="JSON.view | JSON, structure at a glance." />
-    <meta name="twitter:description" content="Explore JSON with collapsible nodes, clickable links, copy controls, and accessible themes. A free, dependency-free JavaScript JSON viewer by BONYUR." />
+    <meta name="twitter:description" content="Inspect nested JSON objects and arrays in a collapsible tree." />
     <!-- <meta name="twitter:image" content="https://byuwur.github.io/json.view/prev.jpg" /> -->
     <meta name="twitter:image" content="https://json.byuwur.co/prev.jpg" />
-    <meta name="twitter:image:alt" content="JSON.view by BONYUR: JSON playground, options, source editor, and live preview." />
+    <meta name="twitter:image:alt" content="JSON.view playground showing a JSON document and its expandable tree." />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/code.view@v2.5/code.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/css/shards.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/css/bootstrap.min.css" />
@@ -98,9 +98,15 @@
 
     <main class="site-width container-fluid">
       <section class="intro" aria-labelledby="page-title">
-        <p class="small font-monospace text-body-secondary mb-2">A small tool by <a class="link-body-emphasis link-offset-2" href="https://byuwur.co" target="_blank" rel="noopener">BONYUR @byUwUr</a></p>
-        <h1 id="page-title" class="mb-2">JSON, <span>structure at a glance.</span></h1>
-        <p class="text-body-secondary mb-0">Plain JavaScript. No dependencies. Open source. Free. Forever.</p>
+        <p class="small font-monospace text-body-secondary mb-2">
+          A small tool by
+          <a class="link-body-emphasis link-offset-2" href="https://byuwur.co" target="_blank" rel="noopener">BONYUR @byUwUr</a>
+        </p>
+        <h1 id="page-title" class="mb-2">
+          JSON,
+          <span>structure at a glance.</span>
+        </h1>
+        <p class="text-body-secondary mb-0">Inspect nested JSON objects and arrays in a collapsible tree.</p>
       </section>
 
       <section id="playground" aria-labelledby="playground-title" tabindex="-1">
