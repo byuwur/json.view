@@ -1277,7 +1277,7 @@ import "@byuwur/json.view/style.css";
 
       document.addEventListener("DOMContentLoaded", () => {
         // Keep templates aligned with the code while preserving their content indentation.
-        const endScript = "</" + "script>";
+        const END_SCRIPT = "</" + "script>";
         function dedent(text) {
           const indentation = text.match(/\n([ \t]*)/)[1];
           return text.replace(new RegExp(`^${indentation}`, "gm"), "").trim();
@@ -1285,7 +1285,7 @@ import "@byuwur/json.view/style.css";
 
         // ===== STATE & CONFIGURATION =====
         // Defaults mirror json.js; all mutable playground state lives here.
-        const defaults = {
+        const DEFAULTS = {
           forceMonospace: false,
           toolbar: true,
           credits: true,
@@ -1309,7 +1309,7 @@ import "@byuwur/json.view/style.css";
           bigNumbers: false
         };
         // prettier-ignore
-        const samples = {
+        const SAMPLES = {
           basic: {"name": "Default showcase", "source": "{\n  \"project\": \"JSON.view\",\n  \"description\": \"A little less noise. A lot more JSON.\",\n  \"openSource\": true,\n  \"dependencies\": 0,\n  \"features\": [\n    \"Collapsible nodes\",\n    \"Light & dark\",\n    \"Progressive rendering\"\n  ],\n  \"author\": {\n    \"name\": \"BONYUR @byUwUr\",\n    \"philosophy\": \"Simple is complicated enough.\"\n  },\n  \"source\": \"https://github.com/byuwur/json.view\",\n  \"nextBigThing\": null\n}"},
           nested: {"name": "Nested objects", "source": "{\n  \"workspace\": {\n    \"name\": \"Weekend projects\",\n    \"projects\": [\n      {\n        \"name\": \"JSON.view\",\n        \"releases\": [\n          {\n            \"version\": \"2.8\",\n            \"files\": [\n              \"json.js\",\n              \"json.css\"\n            ]\n          }\n        ]\n      },\n      {\n        \"name\": \"stream.HTML\",\n        \"tools\": {\n          \"controller\": {\n            \"inputs\": [\n              \"Gamepad\",\n              \"Keyboard\"\n            ]\n          },\n          \"popup\": {\n            \"enabled\": true\n          }\n        }\n      }\n    ],\n    \"emptyShelf\": [],\n    \"preferences\": {}\n  }\n}"},
           mixed: {"name": "Mixed values", "source": "[\n  \"A string\",\n  42,\n  -3.5,\n  true,\n  false,\n  null,\n  [],\n  {},\n  {\n    \"list\": [\n      1,\n      \"two\",\n      null\n    ]\n  }\n]"},
@@ -1324,7 +1324,7 @@ import "@byuwur/json.view/style.css";
           text: "",
           data: null,
           valid: false,
-          options: { ...defaults },
+          options: { ...DEFAULTS },
           theme: "light",
           loading: false,
           request: null,
@@ -1405,7 +1405,7 @@ import "@byuwur/json.view/style.css";
             document.getElementById("copy-options").disabled = true;
             return false;
           }
-          for (const name of Object.keys(defaults)) {
+          for (const name of Object.keys(DEFAULTS)) {
             const input = form.elements.namedItem(name);
             state.options[name] = optionValue(input);
           }
@@ -1498,7 +1498,7 @@ import "@byuwur/json.view/style.css";
                     border: 0;
                   }
                 </style>
-                ${`<script src="json.js">${endScript}`}
+                ${`<script src="json.js">${END_SCRIPT}`}
               </head>
               <body>
                 <pre data-theme="light" id="byJSONrenderer" aria-label="Rendered JSON"></pre>
@@ -1585,7 +1585,7 @@ import "@byuwur/json.view/style.css";
             editor.disabled = false;
             state.request = null;
           } else if (name !== "custom") {
-            editor.value = samples[name].source;
+            editor.value = SAMPLES[name].source;
           }
           editor.scrollTop = 0;
           renderSource(completed);
@@ -1722,7 +1722,7 @@ import "@byuwur/json.view/style.css";
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>JSON.view</title>
     <link rel="stylesheet" href="${base}json${min}.css" />
-    ${`<script src="${base}json${min}.js" defer>${endScript}`}
+    ${`<script src="${base}json${min}.js" defer>${END_SCRIPT}`}
   </head>
   <body>
     <pre id="viewer" data-theme="light"></pre>
@@ -1733,13 +1733,13 @@ import "@byuwur/json.view/style.css";
         "openSource": true,
         "dependencies": 0
       }
-    ${endScript}`}
+    ${END_SCRIPT}`}
     ${`<script>
       document.addEventListener("DOMContentLoaded", () => {
         const data = JSON.parse(document.getElementById("viewer-data").textContent);
         byJSONviewer(document.getElementById("viewer"), data);
       });
-    ${endScript}`}
+    ${END_SCRIPT}`}
   </body>
 </html>`);
           document.getElementById("install-note").textContent = cdn ? "CDN updates may take time to reach caches." : "Place the HTML beside json.js and json.css.";
@@ -1812,20 +1812,20 @@ import "@byuwur/json.view/style.css";
             return syncOptions(state.options);
           }
           const name = event.target.name || event.target.id;
-          if (name in defaults && readOptions()) configure({ [name]: state.options[name] });
+          if (name in DEFAULTS && readOptions()) configure({ [name]: state.options[name] });
           else syncOptions(state.options);
         });
         document.getElementById("reset-settings").addEventListener("click", () => {
-          state.options = { ...defaults };
+          state.options = { ...DEFAULTS };
           form.reset();
           setTheme("light");
           configure({ ...state.options, ...previewAppearance("1em") });
         });
         document.getElementById("normal-rendering").addEventListener("click", () => {
-          state.options.chunkSize = defaults.chunkSize;
-          state.options.chunkLatency = defaults.chunkLatency;
+          state.options.chunkSize = DEFAULTS.chunkSize;
+          state.options.chunkLatency = DEFAULTS.chunkLatency;
           syncForm();
-          configure({ chunkSize: defaults.chunkSize, chunkLatency: defaults.chunkLatency });
+          configure({ chunkSize: DEFAULTS.chunkSize, chunkLatency: DEFAULTS.chunkLatency });
         });
         preset.addEventListener("change", () => {
           const value = preset.value;
@@ -2029,13 +2029,13 @@ import "@byuwur/json.view/style.css";
           const editor = document.getElementById("custom-theme-css");
           const themeStatus = document.getElementById("theme-status");
           const selector = `.by${name.toUpperCase()}document`;
-          const bg = "--by-view-document-bg";
+          const BACKGROUND_PROPERTY = "--by-view-document-bg";
           const ink = name === "md" ? "--by-md-text" : name === "json" ? "--by-json-text" : "--by-view-text";
-          const properties = ["font-family", "font-size", "line-height", "--by-view-controls-font", bg, "--by-view-container-bg", ink];
+          const PROPERTIES = ["font-family", "font-size", "line-height", "--by-view-controls-font", BACKGROUND_PROPERTY, "--by-view-container-bg", ink];
           const declarations = () => {
             const rules = fields.map((field, index) => {
               const value = field.id === "preview-controls-font" ? field.querySelector("input:checked").value : field.value;
-              return [properties[index], field.checkValidity() ? value : ""];
+              return [PROPERTIES[index], field.checkValidity() ? value : ""];
             });
             if (!["md", "json"].includes(name)) rules.push(["--by-view-content-font", rules[0][1]], ["--by-view-line-height", rules[2][1]]);
             return rules.filter(([property, value]) => property !== "font-size" && value);
@@ -2056,7 +2056,7 @@ import "@byuwur/json.view/style.css";
                 document.body.appendChild(probe);
                 const style = document.defaultView.getComputedStyle(probe);
                 const rules = [...style]
-                  .filter((property) => property.startsWith("--by-") && property !== "--by-view-toggle-position" && !property.endsWith("-themes-loaded") && !/font|line-height/.test(property))
+                  .filter((property) => property.startsWith("--by-") && property !== "--by-view-toggle-position" && !property.endsWith("-themes-loaded") && !property.includes("font") && !property.includes("line-height"))
                   .sort()
                   .map((property) => `  ${property}: ${style.getPropertyValue(property).trim()};`)
                   .join("\n");
