@@ -94,7 +94,10 @@
    * @param {string} string - The string to check.
    * @return {boolean} True if the string looks like a URL, otherwise false.
    */
-  const isUrl = (string) => /^(https?|ftps?):\/\//i.test(string);
+  const isUrl = (string) => {
+    const prefix = string.slice(0, 8).toLowerCase();
+    return ["https://", "http://", "ftp://", "ftps://"].some((scheme) => prefix.startsWith(scheme));
+  };
 
   /**
    * Checks if a value should render as a big-number scalar.
