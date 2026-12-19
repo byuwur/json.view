@@ -15,7 +15,7 @@
   "homepage": "https://json.byuwur.co/",
   "bugs": "https://github.com/byuwur/json.view/issues",
   "license": "MIT",
-  "author": "Andres Trujillo [Mateus] byUwUr",
+  "author": "Andrés Trujillo [Mateus] @byUwUr",
   "repository": "git+https://github.com/byuwur/json.view.git",
   "main": "./pkg/index.mjs",
   "types": "./pkg/index.d.mts",
