@@ -852,6 +852,7 @@
     let loaded = !url;
     let sourceText;
     let ready;
+    /** Replace the tree and resolve ready only after this render finishes its scheduled chunks. */
     const renderTree = () => {
       if (!token.finish) {
         ready = new Promise((resolve) => {
@@ -862,16 +863,18 @@
         });
       }
       content.replaceChildren();
-      const array = Array.isArray(json);
-      const collection = json !== null && typeof json === "object" && !isBigNumber(json, normalizedOptions);
-      const count = array ? json.length : collection ? Object.keys(json).length : 0;
-      // Summarize the root without walking descendants ahead of their scheduled chunks.
-      let type = "Null";
-      if (collection) type = array ? "Array" : "Object";
-      else if (typeof json === "string") type = "String";
-      else if (typeof json === "boolean") type = "Boolean";
-      else if ((typeof json === "number" && Number.isFinite(json)) || typeof json === "bigint" || isBigNumber(json, normalizedOptions)) type = "Number";
-      status.textContent = collection ? `${type} · ${count} ${array ? (count === 1 ? "item" : "items") : count === 1 ? "property" : "properties"}` : type;
+      // Summarize only the root. Descendants are visited in scheduled chunks.
+      let summary = "Null";
+      if (typeof json === "string") summary = "String";
+      if (typeof json === "boolean") summary = "Boolean";
+      if (Number.isFinite(json) || typeof json === "bigint" || isBigNumber(json, normalizedOptions)) summary = "Number";
+      else if (Array.isArray(json)) {
+        summary = `Array · ${json.length} ${json.length === 1 ? "item" : "items"}`;
+      } else if (json !== null && typeof json === "object") {
+        const count = Object.keys(json).length;
+        summary = `Object · ${count} ${count === 1 ? "property" : "properties"}`;
+      }
+      status.textContent = summary;
       status.hidden = !normalizedOptions.statusBar;
       // Add the root toggle when applicable
       let rootToggle = null;
