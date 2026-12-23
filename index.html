@@ -1366,14 +1366,21 @@ import "@byuwur/json.view/style.css";
         // ===== PLAYGROUND STATE =====
         function showPanel(id, focus = false) {
           bootstrap.Tab.getOrCreateInstance(document.querySelector(`[data-bs-target="#${id}"]`)).show();
-          if (focus) document.getElementById(id === "source-panel" ? "json-source" : id === "config-panel" ? `theme-${state.theme}` : "preview-scroll").focus({ preventScroll: true });
+          if (!focus) return;
+          let target = "preview-scroll";
+          if (id === "source-panel") target = "json-source";
+          if (id === "config-panel") target = `theme-${state.theme}`;
+          document.getElementById(target).focus({ preventScroll: true });
         }
 
         function reportSource(message, kind = "pending") {
           sourceStatus.textContent = message;
           sourceStatus.dataset.kind = kind;
           sourceStatus.classList.remove("text-body-secondary", "text-danger", "text-success");
-          sourceStatus.classList.add(kind === "error" ? "text-danger" : kind === "valid" ? "text-success" : "text-body-secondary");
+          let color = "text-body-secondary";
+          if (kind === "error") color = "text-danger";
+          if (kind === "valid") color = "text-success";
+          sourceStatus.classList.add(color);
         }
 
         function markPending() {
