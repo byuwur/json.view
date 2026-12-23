@@ -1,6 +1,6 @@
 {
   "name": "@byuwur/json.view",
-  "version": "4.8.0",
+  "version": "4.9.0",
   "description": "Inspect nested JSON objects and arrays in a collapsible tree.",
   "keywords": [
     "json-viewer",
