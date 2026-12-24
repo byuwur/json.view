@@ -78,6 +78,7 @@ test("JSON playground loads, updates, and copies a starter", { timeout: 30000 },
   await page.goto("https://playground.test/index.html");
   const config = JSON.parse(await page.locator("#options-json").inputValue());
   assert.equal(config.sourceType, "text");
+  assert.equal(config.forceMonospace, false);
   assert.equal(config.controlsPosition, "top");
   assert.equal(await page.locator("#latest-release").getAttribute("href"), "https://github.com/byuwur/json.view/releases/latest");
   assert.equal(await page.locator("#download-release").getAttribute("href"), "https://github.com/byuwur/json.view/releases/latest/download/json.view.zip");
@@ -150,6 +151,20 @@ test("JSON playground loads, updates, and copies a starter", { timeout: 30000 },
   assert.equal(await content.evaluate((node) => node.isConnected), true);
   await option.evaluate((input) => input.click());
   await page.locator(".preview-appearance > summary").click();
+  const fontField = page.locator("#preview-font");
+  const font = () => preview.locator(".byJSONstring").first().evaluate((text) => getComputedStyle(text).fontFamily);
+  assert.equal(await font(), "ui-monospace, monospace");
+  await fontField.selectOption("system-ui, sans-serif");
+  assert.equal(await font(), "system-ui, sans-serif");
+  const forceMonospace = page.locator("#forceMonospace");
+  await forceMonospace.check();
+  assert.ok(await fontField.isDisabled());
+  assert.equal(await font(), "ui-monospace, monospace");
+  await forceMonospace.uncheck();
+  assert.ok(await fontField.isEnabled());
+  assert.equal(await font(), "system-ui, sans-serif");
+  await fontField.selectOption("");
+  assert.equal(await font(), "ui-monospace, monospace");
   const sizeField = page.locator("#preview-size");
   await sizeField.click();
   await sizeField.press("3");

@@ -336,7 +336,7 @@
                               data-bs-toggle="popover"
                               data-bs-placement="bottom"
                               data-bs-title="Monospace font"
-                              data-bs-content="Enable when using an element other than &lt;pre&gt; as your .byJSONdocument. &lt;pre&gt; uses monospace by default."
+                              data-bs-content="JSON uses monospace by default. Turn this on to override a custom document font without losing your selection."
                               aria-label="About forcing a monospace font">
                               <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
                             </button>
@@ -1497,7 +1497,7 @@ import "@byuwur/json.view/style.css";
                 ${`<script src="json.js">${END_SCRIPT}`}
               </head>
               <body>
-                <pre data-theme="light" id="byJSONrenderer" aria-label="Rendered JSON"></pre>
+                <div data-theme="light" id="byJSONrenderer" aria-label="Rendered JSON"></div>
               </body>
             </html>
           `);
@@ -1653,6 +1653,7 @@ import "@byuwur/json.view/style.css";
           for (const control of document.querySelectorAll('#credits, #themeToggle, #fontSizeControls, #copyButton, #controlsCompact, [name="controlsSize"], [name="controlsPosition"]')) control.disabled = !options.toolbar;
           const statusBar = document.getElementById("statusBar");
           if (statusBar) statusBar.disabled = !options.displayContainer;
+          document.getElementById("preview-font").disabled = options.forceMonospace;
           document.getElementById("appearAnimation").disabled = !options.animations;
           document.getElementById("options-json").value = settingsJSON(options);
         }
@@ -1721,7 +1722,7 @@ import "@byuwur/json.view/style.css";
     ${`<script src="${base}json${min}.js" defer>${END_SCRIPT}`}
   </head>
   <body>
-    <pre id="viewer" data-theme="light"></pre>
+    <div id="viewer" data-theme="light"></div>
     ${`<script id="viewer-data" type="application/json">
       {
         "project": "JSON.view",
