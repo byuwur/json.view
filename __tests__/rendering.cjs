@@ -36,6 +36,29 @@ test("JSON library", { timeout: 30000 }, async (t) => {
   });
 
   // ===== RENDERING BEHAVIOR =====
+  await t.test("JSON uses monospace by default and restores the custom font after forcing monospace", async () => {
+    const fonts = await page.evaluate(async () => {
+      document.body.style.fontFamily = "sans-serif";
+      const viewer = byJSONviewer(root, { status: "ok" });
+      await viewer.ready;
+      const text = root.querySelector(".byJSONstring");
+      const font = () => getComputedStyle(text).fontFamily;
+      const initial = font();
+      root.style.setProperty("--by-view-content-font", "serif");
+      const custom = font();
+      viewer.setOptions({ forceMonospace: true });
+      const forced = font();
+      viewer.setOptions({ forceMonospace: false });
+      const restored = font();
+      root.style.removeProperty("--by-view-content-font");
+      const fallback = font();
+      document.body.style.removeProperty("font-family");
+      return [initial, custom, forced, restored, fallback];
+    });
+    const mono = "ui-monospace, monospace";
+    assert.deepEqual(fonts, [mono, "serif", mono, "serif", mono]);
+  });
+
   await t.test("compact credits and visible controls share a row when they fit", async () => {
     const layout = await page.evaluate(async () => {
       const host = document.body.appendChild(document.createElement("div"));

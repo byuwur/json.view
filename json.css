@@ -34,6 +34,7 @@
   min-height: 6rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  font-family: var(--by-view-content-font, ui-monospace, monospace);
   line-height: 1.25;
 }
 
@@ -44,7 +45,7 @@
   box-sizing: border-box;
 }
 .byJSONdocument.byJSONmonospace {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+  font-family: ui-monospace, monospace !important;
 }
 .byJSONdocument .byVIEWcontent {
   flex: 1 0 auto;

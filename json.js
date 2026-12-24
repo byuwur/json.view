@@ -822,7 +822,7 @@
    * @param {boolean} [options.withQuotes=true] - Wrap object keys in double quotes.
    * @param {boolean} [options.withLinks=true] - Render URL strings as clickable links.
    * @param {boolean} [options.bigNumbers=false] - Support compatible big-number objects.
-   * @param {boolean} [options.forceMonospace=false] - Force a system monospace font when using a target other than <pre>.
+   * @param {boolean} [options.forceMonospace=false] - Force monospace even when a custom document font is set.
    * @param {number} [options.chunkSize=1000] - Number of elements rendered per chunk.
    * @param {number} [options.chunkLatency=25] - Milliseconds before and between chunks.
    * @param {boolean} [options.toolbar=true] - Show the viewer header.

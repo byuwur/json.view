@@ -32,7 +32,7 @@ Inspect nested JSON objects and arrays in a collapsible tree.
 <link href="https://cdn.jsdelivr.net/npm/@byuwur/json.view@latest/json.min.css" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/@byuwur/json.view@latest/json.min.js" defer></script>
 
-<pre id="byJSONrenderer" data-theme="light"></pre>
+<div id="byJSONrenderer" data-theme="light"></div>
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const data = { items: [{ id: 42, active: true }], total: 1 };
@@ -349,7 +349,7 @@ Pass options as the third argument:
 | `withQuotes`       | `true`              | Quote object keys.                                                                                                                  |
 | `withLinks`        | `true`              | Link `http`, `https`, `ftp`, and `ftps` URLs.                                                                                       |
 | `bigNumbers`       | `false`             | Use compatible big-number objects' string representation.                                                                           |
-| `forceMonospace`   | `false`             | Force a system monospace font when the target is not a `<pre>`.                                                                     |
+| `forceMonospace`   | `false`             | Force monospace even when a custom document font is set.                                                                            |
 | `chunkSize`        | `1000`              | Elements per chunk; invalid/nonpositive values use the default.                                                                     |
 | `chunkLatency`     | `25`                | Milliseconds between chunks; invalid/negative values use the default.                                                               |
 | `animations`       | `true`              | Animate controls, disclosures and theme switches. Overrides the system motion preference.                                           |
@@ -382,7 +382,7 @@ The playground disables header-only settings while Viewer header is off, preserv
 
 Use `toolbar: false` to hide the header, or disable `credits`, `themeToggle`, `fontSizeControls`, and `copyButton` individually.
 
-Controls use monospace by default; override `--by-view-controls-font` to change it.
+JSON and its controls use monospace by default. Set `--by-view-content-font` for the JSON tree and `--by-view-controls-font` for the controls.
 
 ## Themes
 
